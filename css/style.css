@@ -1818,14 +1818,57 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero name — blur-to-focus entrance */
+.hero-greeting {
+  animation: hero-greeting-in 0.55s var(--ease-out) 0.15s both;
+}
+
+@keyframes hero-greeting-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .hero-name {
-  animation: hero-name-in 0.8s var(--ease-out) 0.25s both;
+  animation: hero-name-in 0.75s var(--ease-out) 0.25s both;
 }
 
 @keyframes hero-name-in {
-  from { opacity: 0; transform: translateY(20px); filter: blur(12px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.hero-title-text {
+  display: inline-block;
+}
+
+.hero-title-text > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: hero-title-word-in 0.5s var(--ease-out) both;
+}
+
+.hero-title-text > span:nth-child(1) { animation-delay: 0.44s; }
+.hero-title-text > span:nth-child(2) { animation-delay: 0.50s; }
+.hero-title-text > span:nth-child(3) { animation-delay: 0.56s; }
+.hero-title-text > span:nth-child(4) { animation-delay: 0.62s; }
+.hero-title-text > span:nth-child(5) { animation-delay: 0.68s; }
+.hero-title-text > span:nth-child(6) { animation-delay: 0.74s; }
+.hero-title-text > span:nth-child(7) { animation-delay: 0.80s; }
+.hero-title-text > span:nth-child(8) { animation-delay: 0.86s; }
+.hero-title-text > span:nth-child(9) { animation-delay: 0.92s; }
+.hero-title-text > span:nth-child(10) { animation-delay: 0.98s; }
+.hero-title-text > span:nth-child(11) { animation-delay: 1.04s; }
+.hero-title-text > span:nth-child(12) { animation-delay: 1.10s; }
+
+@keyframes hero-title-word-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Gentle floating profile ring */
@@ -2326,6 +2369,13 @@ body {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+
+  .hero-title,
+  .hero-title-text > span {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
   }
 
   body {
