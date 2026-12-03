@@ -36,6 +36,8 @@
 
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  var heroContent = document.querySelector('.hero-content');
+
   /* ============ 2. STICKY NAVBAR SCROLL EFFECT ============ */
 
   const navbar = document.getElementById('navbar');
@@ -203,6 +205,11 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            if (entry.target === heroContent) {
+              requestAnimationFrame(function () {
+                heroContent.classList.add('hero-text-ready');
+              });
+            }
             revealObserver.unobserve(entry.target);
           }
         });
@@ -221,6 +228,9 @@
     revealElements.forEach(function (el) {
       el.classList.add('visible');
     });
+    if (heroContent) {
+      heroContent.classList.add('hero-text-ready');
+    }
   }
 
   /* ============ 8. BACK TO TOP BUTTON ============ */

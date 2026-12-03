@@ -1818,25 +1818,9 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.hero-greeting {
-  animation: hero-greeting-in 0.55s var(--ease-out) 0.15s both;
-}
-
-@keyframes hero-greeting-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.hero-name {
-  animation: hero-name-in 0.75s var(--ease-out) 0.25s both;
-}
-
-@keyframes hero-name-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-title {
+.hero-content > .hero-greeting,
+.hero-content > .hero-name,
+.hero-content > .hero-title {
   opacity: 1;
   transform: none;
   animation: none;
@@ -1848,26 +1832,52 @@ body {
 
 .hero-title-text > span {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: hero-title-word-in 0.5s var(--ease-out) both;
+  opacity: 1;
+  transform: none;
+  animation: none;
 }
 
-.hero-title-text > span:nth-child(1) { animation-delay: 0.44s; }
-.hero-title-text > span:nth-child(2) { animation-delay: 0.50s; }
-.hero-title-text > span:nth-child(3) { animation-delay: 0.56s; }
-.hero-title-text > span:nth-child(4) { animation-delay: 0.62s; }
-.hero-title-text > span:nth-child(5) { animation-delay: 0.68s; }
-.hero-title-text > span:nth-child(6) { animation-delay: 0.74s; }
-.hero-title-text > span:nth-child(7) { animation-delay: 0.80s; }
-.hero-title-text > span:nth-child(8) { animation-delay: 0.86s; }
-.hero-title-text > span:nth-child(9) { animation-delay: 0.92s; }
-.hero-title-text > span:nth-child(10) { animation-delay: 0.98s; }
-.hero-title-text > span:nth-child(11) { animation-delay: 1.04s; }
-.hero-title-text > span:nth-child(12) { animation-delay: 1.10s; }
+.hero-content.hero-text-ready > .hero-greeting {
+  opacity: 0;
+  animation: hero-greeting-in 0.65s var(--ease-out) 0.1s forwards;
+}
+
+@keyframes hero-greeting-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-content.hero-text-ready > .hero-name {
+  opacity: 0;
+  animation: hero-name-in 0.8s var(--ease-out) 0.24s forwards;
+}
+
+@keyframes hero-name-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: hero-title-word-in 0.58s var(--ease-out) both;
+}
+
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(1) { animation-delay: 0.5s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(2) { animation-delay: 0.62s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(3) { animation-delay: 0.74s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(4) { animation-delay: 0.86s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(5) { animation-delay: 0.98s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(6) { animation-delay: 1.1s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(7) { animation-delay: 1.22s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(8) { animation-delay: 1.34s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(9) { animation-delay: 1.46s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(10) { animation-delay: 1.58s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(11) { animation-delay: 1.7s; }
+.hero-content.hero-text-ready > .hero-title .hero-title-text > span:nth-child(12) { animation-delay: 1.82s; }
 
 @keyframes hero-title-word-in {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -2371,8 +2381,10 @@ body {
     filter: none;
   }
 
-  .hero-title,
-  .hero-title-text > span {
+  .hero-content.hero-text-ready > .hero-greeting,
+  .hero-content.hero-text-ready > .hero-name,
+  .hero-content.hero-text-ready > .hero-title,
+  .hero-content.hero-text-ready > .hero-title .hero-title-text > span {
     animation: none !important;
     opacity: 1;
     transform: none;
