@@ -448,7 +448,14 @@
             </article>
 
             <article class="project-card reveal reveal-right" style="--delay: 0.3s" data-category="mobile">
-              <div class="project-image no-image">
+              <div class="project-image project-image-contain">
+                <img
+                  src="/images/SkillSwap_Neon_Student_Exchange.png"
+                  alt="Skill-Swap Application project thumbnail"
+                  loading="lazy"
+                  style="object-position: center; border-radius: var(--radius-md) var(--radius-md) 0 0;"
+                  onerror="this.style.display='none'; this.parentElement.classList.add('no-image');"
+                />
                 <div class="project-image-placeholder" aria-hidden="true">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
                   <span>Project</span>
