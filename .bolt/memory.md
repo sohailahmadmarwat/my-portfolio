@@ -15,13 +15,14 @@
 - Preferred motion language: smooth easing, subtle stagger, fade-in and gentle upward slide; load-triggered, plays once.
 - Explicitly avoid: typewriter effects, flashing, bouncing, excessive movement.
 - Motion must respect `prefers-reduced-motion` (reveal immediately) and stay readable/responsive on desktop and mobile.
-- Project card imagery: asset files live alongside app code as imported image assets (e.g., `timber_image.png`, SkillSwap thumbnail).
-- Project card imagery convention: full-bleed thumbnails — `display:block; width:100%; height:100%; object-fit:cover; object-position:center`, no inner wrapper padding or gaps, image spans the full card edge-to-edge, border radius and overflow matching the HIDS Dashboard card (the reference standard for all project thumbnails); responsive on all screen sizes; no stretching, inset spacing, or contain-style fitting.
+- Project card imagery convention: full-bleed thumbnails — `display:block; width:100%; height:100%; object-fit:cover; object-position:center`, no inner wrapper padding or gaps, edge-to-edge, border radius/overflow matching the HIDS Dashboard card (the reference standard for all project thumbnails); responsive; no stretching, inset spacing, or contain-style fitting.
+- Card imagery lives as locally imported image assets (e.g., `timber_image.png`, SkillSwap thumbnail).
 
 ## Decisions, constraints & rationale
 
 - Hero text animation implemented by independently animating greeting, name, and headline segments, replacing the prior Hero entrance while preserving all content, layout, fonts, colors, photo, and buttons.
-- SkillSwap thumbnail was first fit with `object-fit: contain`, but the user rejected the resulting inset spacing; it was reworked to a full-bleed cover layout exactly matching the HIDS Dashboard thumbnail (same dimensions, alignment, spacing, height, radius, overflow). Only the thumbnail changed — titles, descriptions, badges, and other cards untouched.
+- SkillSwap thumbnail: `object-fit: contain` was rejected (inset spacing); reworked to full-bleed cover exactly matching the HIDS Dashboard thumbnail. Only the thumbnail changed.
+- SkillSwap card is now an external link: entire card/thumbnail clickable, opens https://github.com/sohailahmadmarwat/Skill-Swap in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), pointer cursor, and a subtle hover affordance signaling clickability. Existing design, thumbnail, title, description, badges, and hover lift preserved; other cards untouched.
 - User requires exact-asset/exact-reference replacements: use the designated reference card (HIDS Dashboard) as the visual standard; swap only what's asked.
 - Verify build succeeds after every change before considering the task complete.
 - Deployment debugging workflow required by user: no stacking animation CSS without testing; verify latest code is in built files; confirm Vercel deploys the correct GitHub repo/commit; check for CSS conflicts, delays, hidden parents, JS errors; add a temporarily obvious test animation first, refine only after browser confirmation with fresh reload; never claim success from a passing build alone — report the actual cause and test result.
@@ -29,7 +30,8 @@
 
 ## Open questions & assumptions
 
-- Live Vercel site previously did not show the Hero animation; likely cause was Vercel serving a different repo or older deployment (local source/built files contained the animation). Awaiting live URL and repo details to confirm.
-- Assumed attached images should be local imported assets rather than remote URLs.
+- Live Vercel site previously did not show the Hero animation; likely cause was Vercel serving a different repo or older deployment. Awaiting live URL and repo details to confirm.
+- SkillSwap GitHub link functionality can't be verified locally (no browser tooling); user should confirm the click behavior on the live deployment.
 - Other project cards' imagery/content assumed final unless requested.
 - Assumed load-triggered animations should not replay on route navigation.
+- Assumed attached images should be local imported assets rather than remote URLs.

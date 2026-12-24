@@ -889,6 +889,12 @@ p {
   flex-direction: column;
 }
 
+.project-card-clickable {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
 .project-card:hover {
   border-color: var(--border-accent);
   box-shadow: var(--shadow-lg);
